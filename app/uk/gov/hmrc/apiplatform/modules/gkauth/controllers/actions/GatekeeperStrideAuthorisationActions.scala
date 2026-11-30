@@ -54,11 +54,6 @@ trait GatekeeperStrideAuthorisationActions {
     gatekeeperRoleAction(GatekeeperRoles.USER)(block)
 
   // $COVERAGE-OFF$
-  def atLeastAdvancedUserAction(block: LoggedInRequest[?] => Future[Result]): Action[AnyContent] =
-    gatekeeperRoleAction(GatekeeperRoles.ADVANCEDUSER)(block)
-  // $COVERAGE-ON$
-
-  // $COVERAGE-OFF$
   def atLeastSuperUserAction(block: LoggedInRequest[?] => Future[Result]): Action[AnyContent] =
     gatekeeperRoleAction(GatekeeperRoles.SUPERUSER)(block)
   // $COVERAGE-ON$
@@ -78,7 +73,7 @@ trait GatekeeperAuthorisationActions {
 
   val anyAuthenticatedUserRefiner = new ActionRefiner[MessagesRequest, LoggedInRequest] {
 
-    override implicit def executionContext = ec
+    override implicit def executionContext: ExecutionContext = ec
 
     override protected def refine[A](msgRequest: MessagesRequest[A]): Future[Either[Result, LoggedInRequest[A]]] = {
       type FERLIR = Future[Either[Result, LoggedInRequest[A]]]
